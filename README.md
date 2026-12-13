@@ -50,9 +50,12 @@ Tagalog ditambahkan pada path berikut:
 | `web/i18n.js` | Blok terjemahan `tl` untuk landing page, aplikasi, tombol, status, dan pesan error |
 | `web/i18n.js` | Pilihan `Tagalog` pada `InterfaceLanguage.CHOICES`, dengan kode `tl`, locale `fil-PH`, dan label `TL` |
 | `web/i18n.js` | Deteksi bahasa browser `fil-*` atau `tl-*` untuk memilih Tagalog secara otomatis |
+| `web/app.js` | Mengirim kode bahasa aktif (`interfaceLanguage.code`) bersama payload pertanyaan |
+| `app/server.py` | Mengizinkan kode `tl` pada schema payload API `/api/ask` |
 | `app/rag.py` | Pemetaan `tl` pada `ANSWER_LANGUAGES`, instruksi `Sumagot sa Tagalog`, serta pesan tidak ditemukan |
 | `app/rag.py` | Pesan status proses pencarian dan penyusunan jawaban dalam Tagalog |
 | `tests/test_interface_i18n.py` | Pengujian parity seluruh key Tagalog terhadap key Bahasa Indonesia serta pemeriksaan pilihan `tl`/`fil-PH` |
+| `tests/test_answer_endpoints.py` | Pengujian bahwa API `/api/ask` menerima `language: "tl"` |
 | `tests/test_rag.py` | Pengujian prompt jawaban Tagalog, pesan tidak ditemukan, status proses, dan fallback |
 | `README.md` | Dokumentasi UAS, baseline, perubahan, pembanding, dan cara menjalankan aplikasi |
 
@@ -61,7 +64,8 @@ Alur pengguna untuk Tagalog adalah:
 ```text
 web/i18n.js
   -> pemilih bahasa tl / locale fil-PH
-  -> bahasa dikirim bersama pertanyaan
+  -> web/app.js mengirim language: "tl"
+  -> app/server.py menerima tl pada payload API
   -> app/rag.py memilih instruksi Tagalog
   -> model menjawab dalam Tagalog
   -> tests/test_interface_i18n.py dan tests/test_rag.py

@@ -94,6 +94,13 @@ class TestAskStream:
         response = signed_out_client.post("/api/ask", json={"question": "Apa itu EWMP?"})
         assert response.status_code == 401
 
+    def test_tagalog_language_is_accepted(self, client):
+        response = client.post(
+            "/api/ask",
+            json={"question": "Ano ang EWMP?", "language": "tl"},
+        )
+        assert response.status_code == 200
+
 
 class TestResumingAnAnswer:
     def test_resuming_returns_only_the_missed_events(self, client):
