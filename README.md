@@ -57,6 +57,95 @@ Dengan demikian, UAS ini memenuhi syarat baseline dan pembanding pada
 dimensi yang sesuai. Peningkatan yang dibuktikan adalah kemampuan menambah
 bahasa secara terstruktur dan teruji, bukan peningkatan performa komputasi.
 
+### Cara menjalankan
+
+Instruksi berikut untuk Windows dan PowerShell. Jalankan dari folder proyek
+setelah source code telah tersedia.
+
+1. **Buka folder proyek**
+
+   ```powershell
+   cd C:\exim-main
+   ```
+
+   Jika proyek di-clone dari GitHub, ganti jalur tersebut dengan folder tempat
+   repository di-clone.
+
+2. **Siapkan konfigurasi**
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Buka `.env` dan sesuaikan lokasi data serta corpus. Contoh untuk data/corpus
+   yang berada pada drive D:
+
+   ```ini
+   SOURCE_DIR=D:\ALFA\exim\corpus-exim
+   DATA_DIR=D:\ALFA\exim\data
+   ```
+
+   `SOURCE_DIR` harus menunjuk ke folder corpus yang berisi dokumen.
+   `DATA_DIR` digunakan untuk database, indeks, dan cache model. Jika
+   `SOURCE_DIR` atau `DATA_DIR` tidak disetel, aplikasi memakai lokasi bawaan
+   di dalam folder proyek.
+
+3. **Pasang dependensi**
+
+   ```powershell
+   .\setup.ps1
+   ```
+
+   Skrip ini membuat `.venv`, memasang dependensi, menyiapkan PyTorch, dan
+   mengunduh model bahasa lokal bila Ollama belum tersedia. Untuk memasang
+   tanpa Ollama:
+
+   ```powershell
+   .\setup.ps1 -SkipOllama
+   ```
+
+4. **Buat atau perbarui indeks**
+
+   ```powershell
+   .\.venv\Scripts\python.exe main.py ingest
+   ```
+
+   Jika ingin membangun ulang indeks dari nol:
+
+   ```powershell
+   .\.venv\Scripts\python.exe main.py ingest --rebuild
+   ```
+
+   Proses pertama dapat mengunduh model embedding sekitar 2,3 GB dan memerlukan
+   waktu tergantung koneksi internet.
+
+5. **Jalankan web application**
+
+   ```powershell
+   .\run.ps1
+   ```
+
+   Kemudian buka:
+
+   ```text
+   http://127.0.0.1:8029
+   ```
+
+   Untuk mengakses dari komputer lain dalam jaringan lokal:
+
+   ```powershell
+   .\run.ps1 -Lan
+   ```
+
+   Jalankan `.\run.ps1 -Ingest` untuk memperbarui indeks sebelum server
+   dijalankan, atau `.\run.ps1 -Rebuild` untuk membangun ulang indeks terlebih
+   dahulu.
+
+> **Catatan:** Repository GitHub dapat berisi source code tanpa `data/`,
+> `corpus-exim/`, `.env`, dan `.venv` karena file tersebut dikecualikan oleh
+> `.gitignore`. Untuk menjalankan aplikasi dengan data yang sudah ada, arahkan
+> `SOURCE_DIR` dan `DATA_DIR` pada `.env` ke lokasi data tersebut.
+
 Sistem tanya-jawab berbasis web atas regulasi dan informasi publik ekspor-impor
 Indonesia: kepabeanan, tarif, larangan dan pembatasan, perizinan, serta
 perjanjian dagang.
