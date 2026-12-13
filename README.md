@@ -2,17 +2,6 @@
 
 > **Status pekerjaan saat ini**
 >
-> Pekerjaan yang telah dilakukan/ditambahkan mahasiswa:
->
-> - Menelusuri penyebab `FileNotFoundError` untuk direktori sumber
->   `corpus-exim` dan membedakannya dari proses download model.
-> - Memastikan model `BAAI/bge-m3` disimpan melalui cache proyek di
->   `data/models`, bukan di folder pengguna.
-> - Memeriksa `.gitignore` dan memastikan `.venv`, `data`, `corpus-exim`,
->   `.env`, secret, dan log sudah dikecualikan dari Git.
-> - Menjelaskan alur penggunaan GitHub Desktop serta menemukan bahwa pilihan
->   **Create** dapat membentuk repository bertumpuk (`exim-main/exim-main`).
->
 > **Kesesuaian dengan tugas:** Diagnosis dan panduan yang diberikan sudah
 > sesuai dengan kondisi proyek. Penambahan Tagalog telah diterapkan pada
 > antarmuka, instruksi jawaban model, dan pengujian regresi.
