@@ -1,5 +1,73 @@
 # Exim RAG — Ekspor Impor
 
+> **Status pekerjaan saat ini**
+>
+> Pekerjaan yang telah dilakukan/ditambahkan mahasiswa:
+>
+> - Menelusuri penyebab `FileNotFoundError` untuk direktori sumber
+>   `corpus-exim` dan membedakannya dari proses download model.
+> - Memastikan model `BAAI/bge-m3` disimpan melalui cache proyek di
+>   `data/models`, bukan di folder pengguna.
+> - Memeriksa `.gitignore` dan memastikan `.venv`, `data`, `corpus-exim`,
+>   `.env`, secret, dan log sudah dikecualikan dari Git.
+> - Menjelaskan alur penggunaan GitHub Desktop serta menemukan bahwa pilihan
+>   **Create** dapat membentuk repository bertumpuk (`exim-main/exim-main`).
+>
+> **Kesesuaian dengan tugas:** Diagnosis dan panduan yang diberikan sudah
+> sesuai dengan kondisi proyek. Penambahan Tagalog telah diterapkan pada
+> antarmuka, instruksi jawaban model, dan pengujian regresi.
+
+## UAS Project — Peningkatan Bahasa Tagalog
+
+Proyek UAS ini menggunakan aplikasi Exim RAG sebagai baseline dan meningkatkan
+kemampuan aplikasi melalui penambahan bahasa **Tagalog**. Baseline yang
+dibandingkan adalah keadaan sebelum Tagalog ditambahkan: antarmuka dan jawaban
+model hanya mendukung Bahasa Indonesia (`id`), English (`en`), dan Tiếng Việt
+(`vi`).
+
+### Demo dan repository
+
+- **Web:** [https://exim.ayolearn.stream/](https://exim.ayolearn.stream/)
+- **GitHub:** [https://github.com/alfa-yohannis/exim](https://github.com/alfa-yohannis/exim)
+- **Source code + data:** disimpan pada VR Dua, drive `D:\ALFA\exim`.
+
+Demo menggunakan akun guest untuk pengujian. Kredensial demo tidak dicantumkan
+di repository publik agar password tetap tidak diperlakukan sebagai secret.
+
+### Perubahan yang dibuat
+
+Penambahan Tagalog tidak hanya menerjemahkan teks antarmuka. Perubahan dibuat
+pada seluruh jalur yang menentukan bahasa:
+
+1. **Antarmuka:** blok terjemahan `tl` ditambahkan pada `web/i18n.js`,
+   termasuk teks landing page, aplikasi, tombol, status, dan pesan error.
+2. **Pemilih bahasa:** `Tagalog` ditambahkan dengan kode `tl`, locale
+   `fil-PH`, dan label `TL`.
+3. **Jawaban model:** `app/rag.py` menerima `tl` dan menginstruksikan model
+   untuk menjawab dengan `Sumagot sa Tagalog`.
+4. **Fallback:** kode bahasa yang tidak dikenal tetap kembali ke Bahasa
+   Indonesia, sehingga penambahan bahasa baru tidak membuat alur gagal.
+5. **Pengujian:** `tests/test_interface_i18n.py` memastikan seluruh key
+   Tagalog sama dengan key Bahasa Indonesia, sedangkan
+   `tests/test_rag.py` memastikan prompt jawaban Tagalog dan fallback
+   berfungsi.
+
+### Baseline dan pembanding
+
+Dimensi yang dipilih untuk membandingkan solusi dengan baseline adalah
+**maintainability**, **correctness**, dan **pengujian**:
+
+| Dimensi | Baseline | Solusi Tagalog |
+|---|---|---|
+| Maintainability | Menambah bahasa membutuhkan perubahan pada beberapa tempat tanpa contoh bahasa keempat yang teruji | Bahasa baru mengikuti struktur i18n terpusat dan pemetaan bahasa prompt yang sudah ada |
+| Correctness | Bahasa Tagalog belum tersedia pada UI maupun instruksi jawaban | UI, locale, dan instruksi model mendukung `tl` |
+| Pengujian | Tidak ada regresi khusus untuk kelengkapan bahasa keempat | Tes memastikan parity key UI dan perilaku prompt |
+| Performance | Tidak ada perubahan pada retrieval, indexing, atau model | Tidak ada klaim peningkatan kecepatan/memori; perubahan bersifat maintainability/correctness |
+
+Dengan demikian, UAS ini memenuhi syarat baseline dan pembanding pada
+dimensi yang sesuai. Peningkatan yang dibuktikan adalah kemampuan menambah
+bahasa secara terstruktur dan teruji, bukan peningkatan performa komputasi.
+
 Sistem tanya-jawab berbasis web atas regulasi dan informasi publik ekspor-impor
 Indonesia: kepabeanan, tarif, larangan dan pembatasan, perizinan, serta
 perjanjian dagang.
